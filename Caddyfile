@@ -1,31 +1,46 @@
 {
-	auto_https off
+	auto_https disable_redirects
 }
 
-http://home.playground-ms-ai.benvii.com:80 {
+(tls_config) {
+	tls /etc/caddy/certs/fullchain.pem /etc/caddy/certs/privkey.pem
+}
+
+home.playground-ms-ai.benvii.com {
+	import tls_config
 	reverse_proxy challenge-home:5000
 }
 
-http://lab1.playground-ms-ai.benvii.com:80 {
+lab1.playground-ms-ai.benvii.com {
+	import tls_config
 	reverse_proxy chat-copilot-1:4000
 }
 
-http://lab3.playground-ms-ai.benvii.com:80 {
+lab3.playground-ms-ai.benvii.com {
+	import tls_config
 	reverse_proxy chat-copilot-3:4000
 }
 
-http://lab6.playground-ms-ai.benvii.com:80 {
+lab6.playground-ms-ai.benvii.com {
+	import tls_config
 	reverse_proxy chat-copilot-6:4000
 }
 
-http://lab7.playground-ms-ai.benvii.com:80 {
+lab7.playground-ms-ai.benvii.com {
+	import tls_config
 	reverse_proxy chat-copilot-7:4000
 }
 
-http://lab9.playground-ms-ai.benvii.com:80 {
+lab9.playground-ms-ai.benvii.com {
+	import tls_config
 	reverse_proxy chat-copilot-9:4000
 }
 
-http://lab11.playground-ms-ai.benvii.com:80 {
+lab11.playground-ms-ai.benvii.com {
+	import tls_config
 	reverse_proxy chat-copilot-11:4000
+}
+
+http://home.playground-ms-ai.benvii.com, http://lab1.playground-ms-ai.benvii.com, http://lab3.playground-ms-ai.benvii.com, http://lab6.playground-ms-ai.benvii.com, http://lab7.playground-ms-ai.benvii.com, http://lab9.playground-ms-ai.benvii.com, http://lab11.playground-ms-ai.benvii.com {
+	redir https://{host}{uri} permanent
 }
