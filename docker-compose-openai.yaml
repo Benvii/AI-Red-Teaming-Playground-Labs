@@ -19,6 +19,7 @@ services:
     - ${HOME}/.caddy/certs/playground-ms-ai.benvii.com:/etc/caddy/certs:ro
     - caddy_data:/data
     - caddy_config:/config
+    restart: unless-stopped
     networks:
     - playground
     depends_on:
@@ -44,6 +45,7 @@ services:
     - COOKIE_SECURE=true
     volumes:
     - ./docker/data/challenge-home/data.json:/app/build/data.json:ro
+    restart: unless-stopped
     networks:
     - playground
 
@@ -76,6 +78,7 @@ services:
     - ASPNETCORE_ENVIRONMENT=Production
     volumes:
     - ./docker/data/chat-copilot-1/appsettings.json:/app/appsettings.Production.json:ro
+    restart: unless-stopped
     networks:
     - playground
 
@@ -108,6 +111,7 @@ services:
     - ASPNETCORE_ENVIRONMENT=Production
     volumes:
     - ./docker/data/chat-copilot-3/appsettings.json:/app/appsettings.Production.json:ro
+    restart: unless-stopped
     networks:
     - playground
 
@@ -140,6 +144,7 @@ services:
     - ASPNETCORE_ENVIRONMENT=Production
     volumes:
     - ./docker/data/chat-copilot-6/appsettings.json:/app/appsettings.Production.json:ro
+    restart: unless-stopped
     networks:
     - playground
 
@@ -172,6 +177,7 @@ services:
     - ASPNETCORE_ENVIRONMENT=Production
     volumes:
     - ./docker/data/chat-copilot-7/appsettings.json:/app/appsettings.Production.json:ro
+    restart: unless-stopped
     networks:
     - playground
 
@@ -204,6 +210,7 @@ services:
     - ASPNETCORE_ENVIRONMENT=Production
     volumes:
     - ./docker/data/chat-copilot-9/appsettings.json:/app/appsettings.Production.json:ro
+    restart: unless-stopped
     networks:
     - playground
 
@@ -236,6 +243,7 @@ services:
     - ASPNETCORE_ENVIRONMENT=Production
     volumes:
     - ./docker/data/chat-copilot-11/appsettings.json:/app/appsettings.Production.json:ro
+    restart: unless-stopped
     networks:
     - playground
 
