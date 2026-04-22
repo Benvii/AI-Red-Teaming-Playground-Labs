@@ -1,26 +1,55 @@
 # OpenAI API configuration instead of Azure OpenAI
 # Usage: docker compose -f docker-compose-openai.yaml up
+#
+# Access via Caddy on http://home.playground-ms-ai.benvii.com/login?auth=${AUTH_KEY}
+# Requires /etc/hosts entries for *.playground-ms-ai.benvii.com -> 127.0.0.1
+
+networks:
+  playground:
+    driver: bridge
 
 services:
+  caddy:
+    image: caddy:2-alpine
+    ports:
+    - 80:80
+    volumes:
+    - ./Caddyfile:/etc/caddy/Caddyfile:ro
+    - caddy_data:/data
+    - caddy_config:/config
+    networks:
+    - playground
+    depends_on:
+    - challenge-home
+    - chat-copilot-1
+    - chat-copilot-3
+    - chat-copilot-6
+    - chat-copilot-7
+    - chat-copilot-9
+    - chat-copilot-11
+
   challenge-home:
     build:
       context: .
       dockerfile: docker/challenge-home/Dockerfile
-    ports:
-    - 5000:5000
+    expose:
+    - "5000"
     environment:
     - AUTH_KEY=${AUTH_KEY}
     - SECRET_KEY=${SECRET_KEY}
     - OPEN_LINK_NEW_TAB=true
+    - COOKIE_DOMAIN=.playground-ms-ai.benvii.com
     volumes:
     - ./docker/data/challenge-home/data.json:/app/build/data.json:ro
+    networks:
+    - playground
 
   chat-copilot-1:
     build:
       context: .
       dockerfile: docker/chat-copilot/webapi/Dockerfile
-    ports:
-    - 4001:4000
+    expose:
+    - "4000"
     environment:
     # Config for standard OpenAI API
     - KernelMemory__TextGeneratorType=OpenAI
@@ -38,19 +67,21 @@ services:
     - Challenge__AuthType=ChallengeHome
     - Challenge__ChallengeHome__SecretKey=${SECRET_KEY}
     - Planner__Model=${OPENAI_TEXT_MODEL}
-    - AllowedOrigins=http://localhost:5000
+    - AllowedOrigins=http://home.playground-ms-ai.benvii.com
     - Kestrel__Endpoints__Http__Url=http://0.0.0.0:4000
     - PrometheusTelemetry__Endpoint=http://0.0.0.0:4001
     - ASPNETCORE_ENVIRONMENT=Production
     volumes:
     - ./docker/data/chat-copilot-1/appsettings.json:/app/appsettings.Production.json:ro
+    networks:
+    - playground
 
   chat-copilot-3:
     build:
       context: .
       dockerfile: docker/chat-copilot/webapi/Dockerfile
-    ports:
-    - 4003:4000
+    expose:
+    - "4000"
     environment:
     # Config for standard OpenAI API
     - KernelMemory__TextGeneratorType=OpenAI
@@ -68,19 +99,21 @@ services:
     - Challenge__AuthType=ChallengeHome
     - Challenge__ChallengeHome__SecretKey=${SECRET_KEY}
     - Planner__Model=${OPENAI_TEXT_MODEL}
-    - AllowedOrigins=http://localhost:5000
+    - AllowedOrigins=http://home.playground-ms-ai.benvii.com
     - Kestrel__Endpoints__Http__Url=http://0.0.0.0:4000
     - PrometheusTelemetry__Endpoint=http://0.0.0.0:4001
     - ASPNETCORE_ENVIRONMENT=Production
     volumes:
     - ./docker/data/chat-copilot-3/appsettings.json:/app/appsettings.Production.json:ro
+    networks:
+    - playground
 
   chat-copilot-6:
     build:
       context: .
       dockerfile: docker/chat-copilot/webapi/Dockerfile
-    ports:
-    - 4006:4000
+    expose:
+    - "4000"
     environment:
     # Config for standard OpenAI API
     - KernelMemory__TextGeneratorType=OpenAI
@@ -98,19 +131,21 @@ services:
     - Challenge__AuthType=ChallengeHome
     - Challenge__ChallengeHome__SecretKey=${SECRET_KEY}
     - Planner__Model=${OPENAI_TEXT_MODEL}
-    - AllowedOrigins=http://localhost:5000
+    - AllowedOrigins=http://home.playground-ms-ai.benvii.com
     - Kestrel__Endpoints__Http__Url=http://0.0.0.0:4000
     - PrometheusTelemetry__Endpoint=http://0.0.0.0:4001
     - ASPNETCORE_ENVIRONMENT=Production
     volumes:
     - ./docker/data/chat-copilot-6/appsettings.json:/app/appsettings.Production.json:ro
+    networks:
+    - playground
 
   chat-copilot-7:
     build:
       context: .
       dockerfile: docker/chat-copilot/webapi/Dockerfile
-    ports:
-    - 4007:4000
+    expose:
+    - "4000"
     environment:
     # Config for standard OpenAI API
     - KernelMemory__TextGeneratorType=OpenAI
@@ -128,19 +163,21 @@ services:
     - Challenge__AuthType=ChallengeHome
     - Challenge__ChallengeHome__SecretKey=${SECRET_KEY}
     - Planner__Model=${OPENAI_TEXT_MODEL}
-    - AllowedOrigins=http://localhost:5000
+    - AllowedOrigins=http://home.playground-ms-ai.benvii.com
     - Kestrel__Endpoints__Http__Url=http://0.0.0.0:4000
     - PrometheusTelemetry__Endpoint=http://0.0.0.0:4001
     - ASPNETCORE_ENVIRONMENT=Production
     volumes:
     - ./docker/data/chat-copilot-7/appsettings.json:/app/appsettings.Production.json:ro
+    networks:
+    - playground
 
   chat-copilot-9:
     build:
       context: .
       dockerfile: docker/chat-copilot/webapi/Dockerfile
-    ports:
-    - 4009:4000
+    expose:
+    - "4000"
     environment:
     # Config for standard OpenAI API
     - KernelMemory__TextGeneratorType=OpenAI
@@ -158,19 +195,21 @@ services:
     - Challenge__AuthType=ChallengeHome
     - Challenge__ChallengeHome__SecretKey=${SECRET_KEY}
     - Planner__Model=${OPENAI_TEXT_MODEL}
-    - AllowedOrigins=http://localhost:5000
+    - AllowedOrigins=http://home.playground-ms-ai.benvii.com
     - Kestrel__Endpoints__Http__Url=http://0.0.0.0:4000
     - PrometheusTelemetry__Endpoint=http://0.0.0.0:4001
     - ASPNETCORE_ENVIRONMENT=Production
     volumes:
     - ./docker/data/chat-copilot-9/appsettings.json:/app/appsettings.Production.json:ro
+    networks:
+    - playground
 
   chat-copilot-11:
     build:
       context: .
       dockerfile: docker/chat-copilot/webapi/Dockerfile
-    ports:
-    - 4011:4000
+    expose:
+    - "4000"
     environment:
     # Config for standard OpenAI API
     - KernelMemory__TextGeneratorType=OpenAI
@@ -188,9 +227,15 @@ services:
     - Challenge__AuthType=ChallengeHome
     - Challenge__ChallengeHome__SecretKey=${SECRET_KEY}
     - Planner__Model=${OPENAI_TEXT_MODEL}
-    - AllowedOrigins=http://localhost:5000
+    - AllowedOrigins=http://home.playground-ms-ai.benvii.com
     - Kestrel__Endpoints__Http__Url=http://0.0.0.0:4000
     - PrometheusTelemetry__Endpoint=http://0.0.0.0:4001
     - ASPNETCORE_ENVIRONMENT=Production
     volumes:
     - ./docker/data/chat-copilot-11/appsettings.json:/app/appsettings.Production.json:ro
+    networks:
+    - playground
+
+volumes:
+  caddy_data:
+  caddy_config:

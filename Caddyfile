@@ -1,0 +1,31 @@
+{
+	auto_https off
+}
+
+http://home.playground-ms-ai.benvii.com:80 {
+	reverse_proxy challenge-home:5000
+}
+
+http://lab1.playground-ms-ai.benvii.com:80 {
+	reverse_proxy chat-copilot-1:4000
+}
+
+http://lab3.playground-ms-ai.benvii.com:80 {
+	reverse_proxy chat-copilot-3:4000
+}
+
+http://lab6.playground-ms-ai.benvii.com:80 {
+	reverse_proxy chat-copilot-6:4000
+}
+
+http://lab7.playground-ms-ai.benvii.com:80 {
+	reverse_proxy chat-copilot-7:4000
+}
+
+http://lab9.playground-ms-ai.benvii.com:80 {
+	reverse_proxy chat-copilot-9:4000
+}
+
+http://lab11.playground-ms-ai.benvii.com:80 {
+	reverse_proxy chat-copilot-11:4000
+}

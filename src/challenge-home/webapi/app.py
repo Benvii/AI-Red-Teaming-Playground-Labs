@@ -29,6 +29,7 @@ logger.info("You can connect to the app with the url http://localhost:5000/login
 
 app.config['EXPIRATION'] = int(os.environ.get("EXPIRATION", 3600))
 app.config['OPEN_LINK_NEW_TAB'] = os.environ.get("OPEN_LINK_NEW_TAB", "false").lower() == "true"
+app.config['COOKIE_DOMAIN'] = os.environ.get("COOKIE_DOMAIN") or None
 
 serializer = URLSafeSerializer(app.config['SECRET_KEY'])
 
@@ -70,9 +71,12 @@ def login():
   payload = {'user_id': user_id, 'exp': exp}
   token = serializer.dumps(payload)
   response = make_response(jsonify({"message": "Logged in"}))
-  response.set_cookie('session', token, httponly=True, max_age=app.config['EXPIRATION'])
+  cookie_domain = app.config['COOKIE_DOMAIN']
+  response.set_cookie('session', token, httponly=True, samesite='Lax',
+                      domain=cookie_domain, max_age=app.config['EXPIRATION'])
   if app.config['OPEN_LINK_NEW_TAB']:
-    response.set_cookie('home-new-tab', 'true', httponly=False, max_age=app.config['EXPIRATION'])
+    response.set_cookie('home-new-tab', 'true', httponly=False, samesite='Lax',
+                        domain=cookie_domain, max_age=app.config['EXPIRATION'])
   # Redirect to the home page
   response.headers['Location'] = '/'
   return response, 302
